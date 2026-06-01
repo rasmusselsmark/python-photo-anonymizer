@@ -1,0 +1,34 @@
+[project]
+name = "photo-anonymizer"
+version = "0.1.0"
+description = "Anonymize photos by detecting and blurring faces."
+authors = [
+    { name = "Rasmus Selsmark", email = "rasmus@selsmark.dk" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "typer>=0.15.0",
+]
+
+[project.scripts]
+photo-anonymizer = "photo_anonymizer.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.8.13,<0.9.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
